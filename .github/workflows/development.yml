@@ -8,12 +8,12 @@ permissions:
   contents: read
 
 jobs:
-  composer85:
+  composer86:
     runs-on: ubuntu-latest
     steps:
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           extensions: intl
           tools: composer
       - uses: actions/checkout@v7
@@ -21,70 +21,70 @@ jobs:
         uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ github.sha }}-composer85
+          key: ${{ github.sha }}-composer86
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
   phpstan:
     runs-on: ubuntu-latest
-    needs: [ composer85 ]
+    needs: [ composer86 ]
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           extensions: intl
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ github.sha }}-composer85
+          key: ${{ github.sha }}-composer86
       - run: ./vendor/bin/phpstan analyse -c phpstan.neon --memory-limit 200M
   phpcs:
     runs-on: ubuntu-latest
-    needs: [ composer85 ]
+    needs: [ composer86 ]
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           extensions: intl
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ github.sha }}-composer85
+          key: ${{ github.sha }}-composer86
       - run: ./vendor/bin/phpcs --standard=./phpcs.xml
   phpunit:
     runs-on: ubuntu-latest
-    needs: [ composer85 ]
+    needs: [ composer86 ]
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           extensions: intl
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ github.sha }}-composer85
+          key: ${{ github.sha }}-composer86
       - run: ./vendor/bin/phpunit -c phpunit.xml --do-not-cache-result
   psalm:
     runs-on: ubuntu-latest
-    needs: [ composer85 ]
+    needs: [ composer86 ]
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: '8.6'
           extensions: intl
           tools: composer
       - name: Retrieve cached vendor folder
         uses: actions/cache@v6
         with:
           path: vendor
-          key: ${{ github.sha }}-composer85
+          key: ${{ github.sha }}-composer86
       - run: ./vendor/bin/psalm
