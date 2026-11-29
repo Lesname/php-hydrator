@@ -122,7 +122,7 @@ class FakerHydratorTest extends TestCase
 
     public function testCollection(): void
     {
-        $collection = new class ([Timestamp::now()]) extends AbstractCollectionValueObject {
+        $collection = new class ([new Timestamp(1)]) extends AbstractCollectionValueObject {
             public static function getMinimumSize(): int
             {
                 return 1;

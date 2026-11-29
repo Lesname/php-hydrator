@@ -24,7 +24,7 @@ use LesValueObject\Composite\CompositeValueObject;
 use LesValueObject\Collection\CollectionValueObject;
 use LesValueObject\Composite\WrappedCompositeValueObject;
 use LesValueObject\Composite\Signature\SignatureCompositeValueObject;
-use LesValueObject\Composite\AbstractDiscriminatorCompositeValueObject;
+use LesValueObject\Composite\Discriminator\DiscriminatorCompositeValueObject;
 
 abstract class AbstractHydrator implements Hydrator
 {
@@ -116,7 +116,7 @@ abstract class AbstractHydrator implements Hydrator
                             if ($constructor instanceof ReflectionMethod) {
                                 $parameters = [];
 
-                                if (is_subclass_of($className, AbstractDiscriminatorCompositeValueObject::class)) {
+                                if (is_subclass_of($className, DiscriminatorCompositeValueObject::class)) {
                                     $discriminatorProperty = $className::getDiscriminatingProperty();
 
                                     foreach ($constructor->getParameters() as $parameter) {
