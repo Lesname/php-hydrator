@@ -10,6 +10,7 @@ use LesValueObject\ValueObject;
 use LesHydrator\AbstractHydrator;
 use PHPUnit\Framework\TestCase;
 use LesValueObject\Enum\CountryCode;
+use LesValueObject\Enum\CountryCode3;
 use LesValueObject\Composite\Paginate;
 use LesValueObject\Enum\EnumValueObject;
 use LesValueObject\String\StringValueObject;
@@ -95,12 +96,12 @@ class AbstractHydratorTest extends TestCase
 
     public function testHydrateDiscriminatorComposite(): void
     {
-        $country = CountryCode::Netherlands;
+        $country = CountryCode3::Netherlands;
         $time = new MilliTimestamp(1);
 
         $stub = new class ($country, $time) extends AbstractDiscriminatorCompositeValueObject {
             public function __construct(
-                public readonly CountryCode $country,
+                public readonly CountryCode3 $country,
                 public readonly MilliTimestamp|Timestamp $time,
             ) {
             }
@@ -118,7 +119,7 @@ class AbstractHydratorTest extends TestCase
             public static function getDiscriminatingMapping(): array
             {
                 return [
-                    CountryCode::Netherlands->value => MilliTimestamp::class,
+                    CountryCode3::Netherlands->value => MilliTimestamp::class,
                 ];
             }
         };
@@ -131,7 +132,7 @@ class AbstractHydratorTest extends TestCase
 
             protected function hydrateEnum(string $className, mixed $data): EnumValueObject
             {
-                assertSame($className, CountryCode::class);
+                assertSame($className, CountryCode3::class);
 
                 return $className::from($data);
             }
