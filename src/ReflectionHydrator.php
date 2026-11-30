@@ -19,8 +19,6 @@ final class ReflectionHydrator extends AbstractHydrator
      *
      * @template T of NumberValueObject
      *
-     * @psalm-suppress MissingPureAnnotation
-     *
      * @psalm-mutation-free
      */
     #[Override]
@@ -41,8 +39,6 @@ final class ReflectionHydrator extends AbstractHydrator
      * @return T
      *
      * @template T of StringValueObject
-     *
-     * @psalm-suppress MissingPureAnnotation
      *
      * @psalm-mutation-free
      */
