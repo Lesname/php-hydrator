@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace LesHydrator;
 
 use Override;
+use NoDiscard;
 use ReflectionClass;
 use RuntimeException;
 use Random\Randomizer;
 use ReflectionException;
 use ReflectionParameter;
 use ReflectionNamedType;
-use ReflectionUnionType;
 use LesValueObject\ValueObject;
 use LesValueObject\Enum\EnumValueObject;
 use LesValueObject\Attribute\DocExample;
@@ -50,6 +50,7 @@ final class FakerHydrator extends AbstractHydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     #[Override]
     protected function hydrateCollection(string $className, mixed $data): CollectionValueObject
     {
@@ -73,6 +74,7 @@ final class FakerHydrator extends AbstractHydrator
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateComposite(string $className, mixed $data): CompositeValueObject
     {
         return parent::hydrateComposite($className, $data ?? []);
@@ -88,6 +90,7 @@ final class FakerHydrator extends AbstractHydrator
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateCompositeParameter(ReflectionParameter $parameter, array $data): mixed
     {
         if (!isset($data[$parameter->getName()])) {
@@ -147,6 +150,7 @@ final class FakerHydrator extends AbstractHydrator
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateEnum(string $className, mixed $data): EnumValueObject
     {
         if (!is_string($data)) {
@@ -176,6 +180,7 @@ final class FakerHydrator extends AbstractHydrator
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateNumber(string $className, mixed $data): NumberValueObject
     {
         if (!is_int($data) && !is_float($data)) {
@@ -219,6 +224,7 @@ final class FakerHydrator extends AbstractHydrator
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateString(string $className, mixed $data): StringValueObject
     {
         if (!is_string($data)) {
@@ -265,6 +271,7 @@ final class FakerHydrator extends AbstractHydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     private function pickArrayItem(array $array)
     {
         return $this->randomizer->shuffleArray($array)[0];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHydrator;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use LesValueObject\String\StringValueObject;
 use LesValueObject\Enum\EnumValueObject;
@@ -19,11 +20,10 @@ final class ReflectionHydrator extends AbstractHydrator
      *
      * @template T of NumberValueObject
      *
-     * @psalm-suppress MissingPureAnnotation
-     *
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateNumber(string $className, mixed $data): NumberValueObject
     {
         if (is_string($data) && preg_match('/^-?((?<float>\d*\.\d+)|(?<int>\d+))$/', $data, $matches)) {
@@ -42,11 +42,10 @@ final class ReflectionHydrator extends AbstractHydrator
      *
      * @template T of StringValueObject
      *
-     * @psalm-suppress MissingPureAnnotation
-     *
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateString(string $className, mixed $data): StringValueObject
     {
         if (is_int($data) || is_float($data)) {
@@ -70,6 +69,7 @@ final class ReflectionHydrator extends AbstractHydrator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     protected function hydrateEnum(string $className, mixed $data): EnumValueObject
     {
         assert(is_string($data));

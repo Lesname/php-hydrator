@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHydrator\Config;
 
+use NoDiscard;
 use LesHydrator\Hydrator;
 use LesHydrator\ReflectionHydrator;
 
@@ -17,6 +18,7 @@ final class ConfigProvider
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [
