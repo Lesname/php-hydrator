@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHydrator;
 
+use NoDiscard;
 use LesValueObject\ValueObject;
 
 /**
@@ -20,5 +21,6 @@ interface Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     public function hydrate(string $className, mixed $data): ValueObject;
 }

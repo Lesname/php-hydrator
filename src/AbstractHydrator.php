@@ -6,6 +6,7 @@ namespace LesHydrator;
 
 use Override;
 use Throwable;
+use NoDiscard;
 use ReflectionClass;
 use RuntimeException;
 use ReflectionMethod;
@@ -41,6 +42,7 @@ abstract class AbstractHydrator implements Hydrator
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function hydrate(string $className, mixed $data): ValueObject
     {
         return match (true) {
@@ -62,6 +64,7 @@ abstract class AbstractHydrator implements Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     protected function hydrateCollection(string $className, mixed $data): CollectionValueObject
     {
         if (!is_array($data)) {
@@ -88,6 +91,7 @@ abstract class AbstractHydrator implements Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     protected function hydrateComposite(string $className, mixed $data): CompositeValueObject
     {
         if (!is_array($data)) {
@@ -180,6 +184,7 @@ abstract class AbstractHydrator implements Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     protected function hydrateCompositeParameter(ReflectionParameter $parameter, array $data): mixed
     {
         if (!array_key_exists($parameter->getName(), $data)) {
@@ -242,6 +247,7 @@ abstract class AbstractHydrator implements Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     abstract protected function hydrateEnum(string $className, mixed $data): EnumValueObject;
 
     /**
@@ -253,6 +259,7 @@ abstract class AbstractHydrator implements Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     abstract protected function hydrateNumber(string $className, mixed $data): NumberValueObject;
 
     /**
@@ -264,11 +271,13 @@ abstract class AbstractHydrator implements Hydrator
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     abstract protected function hydrateString(string $className, mixed $data): StringValueObject;
 
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     protected function toBoolean(mixed $value): bool
     {
         if (in_array($value, [0, 1], true)) {
